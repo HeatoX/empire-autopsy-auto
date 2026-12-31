@@ -1,4 +1,4 @@
-name: Empire Autopsy — Super Analista IA Diario
+name: Valorem Ledger — Super Analista IA Diario
 
 on:
   workflow_dispatch:
@@ -43,8 +43,8 @@ jobs:
 
       - name: Save growth_brain.json
         run: |
-          git config user.name "empire-autopsy-bot"
-          git config user.email "bot@empire-autopsy.auto"
+          git config user.name "valorem-ledger-bot"
+          git config user.email "bot@valorem-ledger.auto"
           git config http.version HTTP/1.1
           git add brain/growth_brain.json || true
           if ! git diff --staged --quiet; then

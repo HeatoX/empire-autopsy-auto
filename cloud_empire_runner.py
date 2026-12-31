@@ -1,4 +1,4 @@
-"""Empire Autopsy (@EmpireAutopsy) — Autonomous $0 Business & Tech Empires Runner."""
+"""Valorem Ledger (@ValoremLedger) — Autonomous $0 Business & Tech Empires Runner."""
 
 from __future__ import annotations
 
@@ -31,14 +31,14 @@ from empire_engine import (
 from topics_catalog import EMPIRE_TOPICS
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s", datefmt="%H:%M:%S")
-logger = logging.getLogger("EmpireAutopsy.Runner")
+logger = logging.getLogger("ValoremLedger.Runner")
 
 ROOT = Path(__file__).resolve().parent
 STATE_FILE = ROOT / "brain" / "state.json"
 TOKEN_FILE = ROOT / "brain" / "youtube_token.json"
 
 BINANCE_REF_URL = "https://www.binance.com/register?ref=62934241"
-EBAY_EPN_PARAMS = "mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338932253&customid=empire-autopsy&toolid=10001&mkevt=1"
+EBAY_EPN_PARAMS = "mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338932253&customid=valorem-ledger&toolid=10001&mkevt=1"
 
 
 def build_ebay_book_link(company_or_title: str) -> str:
@@ -198,10 +198,10 @@ def _notify_telegram(title: str, url: str, mode: str, dur_min: float, publish_at
     if not tok or not cid:
         return
     if error_msg:
-        msg = f"⚠️ *EMPIRE AUTOPSY — Error en ejecución ({mode})*\n{error_msg[:600]}"
+        msg = f"⚠️ *VALOREM LEDGER — Error en ejecución ({mode})*\n{error_msg[:600]}"
     else:
         sched = f"\n📅 Estreno pico EE. UU.: {publish_at_iso}" if publish_at_iso else ""
-        tag = "🏛️💰 *EMPIRE AUTOPSY — Corporate Documentary*" if mode == "long" else "🏛️⚡ *EMPIRE AUTOPSY — Business Short*"
+        tag = "🏛️💰 *VALOREM LEDGER — Corporate Documentary*" if mode == "long" else "🏛️⚡ *VALOREM LEDGER — Business Short*"
         msg = f"{tag}\n\n🎬 *{title}*\n⏱️ Duración: {dur_min:.1f} min{sched}\n" + (f"🔗 YouTube: {url}" if url else "ℹ️ Render local completado (sin token OAuth).")
     tg_url = f"https://api.telegram.org/bot{tok}/sendMessage"
     for att in range(1, 4):
@@ -218,7 +218,7 @@ def _notify_telegram(title: str, url: str, mode: str, dur_min: float, publish_at
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Empire Autopsy — $0 Autonomous Business & Tech Empires Studio")
+    parser = argparse.ArgumentParser(description="Valorem Ledger — $0 Autonomous Business & Tech Empires Studio")
     parser.add_argument("--mode", choices=["long", "short"], default="short")
     parser.add_argument("--title", type=str, default="")
     parser.add_argument("--upload-youtube", action="store_true")
@@ -272,10 +272,10 @@ def main() -> None:
                 f"🏛️ {pkg.get('description_intro', topic['hook'])}\n\n"
                 f"{aff_block}\n\n"
                 f"⏱️ CHAPTERS:\n" + "\n".join(ch_lines) + "\n\n"
-                f"🔔 Subscribe to @EmpireAutopsy for deep dives into billion-dollar collapses, tech monopolies, and Wall Street history.\n\n"
-                f"#BusinessDocumentary #CorporateCollapse #WallStreet #TechHistory #EmpireAutopsy{ai_ht}"
+                f"🔔 Subscribe to @ValoremLedger for deep dives into billion-dollar collapses, tech monopolies, and Wall Street history.\n\n"
+                f"#BusinessDocumentary #CorporateCollapse #WallStreet #TechHistory #ValoremLedger{ai_ht}"
             )
-            tags = list(dict.fromkeys((pkg.get("tags") or []) + ["business documentary", "corporate collapse", "wall street history", "tech monopolies", "empire autopsy"]))
+            tags = list(dict.fromkeys((pkg.get("tags") or []) + ["business documentary", "corporate collapse", "wall street history", "tech monopolies", "valorem ledger"]))
             yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, thumb_jpg, privacy=args.privacy, publish_at_iso=publish_at_iso) if args.upload_youtube else ""
             if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
                 raise RuntimeError("Failed uploading Long Business Documentary.")
@@ -302,10 +302,10 @@ def main() -> None:
             yt_desc = (
                 f"🏛️ {pkg.get('description_intro', topic['hook'])}\n\n"
                 f"{aff_block}\n\n"
-                f"⚡ Subscribe to @EmpireAutopsy for daily business & Wall Street case files.\n\n"
-                f"#BusinessDocumentary #WallStreet #CorporateCollapse #EmpireAutopsy #Shorts{ai_ht}"
+                f"⚡ Subscribe to @ValoremLedger for daily business & Wall Street case files.\n\n"
+                f"#BusinessDocumentary #WallStreet #CorporateCollapse #ValoremLedger #Shorts{ai_ht}"
             )
-            tags = list(dict.fromkeys((pkg.get("tags") or []) + ["business", "corporate collapse", "wall street", "tech empires", "empire autopsy", "shorts"]))
+            tags = list(dict.fromkeys((pkg.get("tags") or []) + ["business", "corporate collapse", "wall street", "tech empires", "valorem ledger", "shorts"]))
             yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, None, privacy=args.privacy, publish_at_iso=publish_at_iso) if args.upload_youtube else ""
             if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
                 raise RuntimeError("Failed uploading Business Short.")
@@ -314,7 +314,7 @@ def main() -> None:
         state.setdefault("used_titles", []).append(topic["title"])
         state["total_published"] = int(state.get("total_published", 0)) + 1
         _save_state(state)
-        logger.info("Empire Autopsy %s complete in %.1fs", args.mode, time.time() - t0)
+        logger.info("Valorem Ledger %s complete in %.1fs", args.mode, time.time() - t0)
     except Exception as exc:
         _notify_telegram(topic.get("title", ""), "", args.mode, 0.0, error_msg=str(exc))
         raise

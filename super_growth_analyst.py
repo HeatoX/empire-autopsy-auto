@@ -1,4 +1,4 @@
-"""Super Analista IA Diario — EMPIRE AUTOPSY (@EmpireAutopsy) con matemática real de monetización + Analytics v2."""
+"""Super Analista IA Diario — VALOREM LEDGER (@ValoremLedger) con matemática real de monetización + Analytics v2."""
 
 from __future__ import annotations
 
@@ -14,12 +14,12 @@ from typing import Any, Dict, List
 import requests
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s", datefmt="%H:%M:%S")
-logger = logging.getLogger("EmpireAutopsy.SuperAnalyst")
+logger = logging.getLogger("ValoremLedger.SuperAnalyst")
 
 ROOT = Path(__file__).resolve().parent
 TOKEN_FILE = ROOT / "brain" / "youtube_token.json"
 BRAIN_FILE = ROOT / "brain" / "growth_brain.json"
-CHANNEL_LABEL = "EMPIRE AUTOPSY"
+CHANNEL_LABEL = "VALOREM LEDGER"
 CHANNEL_EMOJI = "🏛️💰"
 CHANNEL_NICHE = "English Business Documentaries, Corporate Collapses, Tech Monopolies & Wall Street History (Tier-1 US/UK high-RPM audience)"
 
@@ -89,7 +89,7 @@ def _gemini_optimize(payload: Dict[str, Any]) -> Dict[str, Any]:
         f"Analyze these real metrics:\n{json.dumps(payload, ensure_ascii=False)}\n"
         f"Return ONLY valid JSON (Spanish prose for Telegram report, English hashtags):\n"
         f'{{"winning_title_formulas": ["3 fórmulas en inglés"], "thumbnail_guidelines": ["3 reglas CTR"], '
-        f'"recommended_hashtags": ["#BusinessDocumentary", "#CorporateCollapse", "#WallStreet", "#TechHistory", "#EmpireAutopsy"], '
+        f'"recommended_hashtags": ["#BusinessDocumentary", "#CorporateCollapse", "#WallStreet", "#TechHistory", "#ValoremLedger"], '
         f'"topics_to_double_down": ["3 temas ganadores en inglés"], "angles_to_avoid": ["2 ángulos débiles"], '
         f'"daily_action_summary": "1 frase corta (máx 140 chars) en español"}}'
     )

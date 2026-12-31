@@ -1,4 +1,4 @@
-"""Empire Autopsy (@EmpireAutopsy) — Curated Catalog of 40 Tier-1 Business, Tech & Wall Street Cases."""
+"""Valorem Ledger (@ValoremLedger) — Curated Catalog of 40 Tier-1 Business, Tech & Wall Street Cases."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
-"""One-click OAuth connector for EMPIRE AUTOPSY (@EmpireAutopsy) on Google Cloud Project #3.
+"""One-click OAuth connector for VALOREM LEDGER (@ValoremLedger) on Google Cloud Project #3.
 
-Run this AFTER creating the YouTube channel 'Empire Autopsy':
+Run this AFTER creating the YouTube channel 'Valorem Ledger':
     python auth_empire.py
 
 It borrows Project #3's OAuth client credentials from 09_Neon_Velocity (never prints secrets),
@@ -49,8 +49,8 @@ def main() -> None:
         }
     }
 
-    print("Opening browser to authorize EMPIRE AUTOPSY (@EmpireAutopsy)...")
-    print("IMPORTANT: Select the NEW 'Empire Autopsy' Brand Account / channel!")
+    print("Opening browser to authorize VALOREM LEDGER (@ValoremLedger)...")
+    print("IMPORTANT: Select the NEW 'Valorem Ledger' Brand Account / channel!")
     flow = InstalledAppFlow.from_client_config(client_config, SCOPES)
     creds = flow.run_local_server(port=8799, prompt="select_account consent", access_type="offline")
 

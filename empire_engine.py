@@ -1,4 +1,4 @@
-"""Empire Autopsy (@EmpireAutopsy) — $0 Tier-1 Business, Tech & Corporate Empires Engine.
+"""Valorem Ledger (@ValoremLedger) — $0 Tier-1 Business, Tech & Corporate Empires Engine.
 
 Architecture:
 - Strict 100% American English guard (_is_spanish_leak) blocking any language leakage.
@@ -28,7 +28,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
-logger = logging.getLogger("EmpireAutopsy.Engine")
+logger = logging.getLogger("ValoremLedger.Engine")
 ROOT = Path(__file__).resolve().parent
 
 GOLD_RGB = (242, 184, 48)       # Bullion Gold #F2B830
@@ -80,7 +80,7 @@ _CRASH_TOKEN_RE = re.compile(
 
 
 def _is_spanish_leak(text: str) -> bool:
-    """Detect Spanish leakage in titles or narrations so @EmpireAutopsy stays 100% English."""
+    """Detect Spanish leakage in titles or narrations so @ValoremLedger stays 100% English."""
     s = f" {text or ''} "
     hits = _SPANISH_LEAK_RE.findall(s)
     return len(hits) >= 2 or any(ch in s for ch in ("¿", "¡", "ñ", "á", "é", "í", "ó", "ú"))
@@ -173,7 +173,7 @@ def _call_gemini_json(prompt: str, temperature: float = 0.7) -> Dict[str, Any]:
 
 def generate_long_empire_script(topic: Dict[str, str]) -> Dict[str, Any]:
     gb = _load_growth_directives()
-    prompt = f"""You are the lead investigative writer for 'Empire Autopsy' (@EmpireAutopsy), a premier US business documentary channel (style: MagnatesMedia meets ColdFusion & Bloomberg Originals).
+    prompt = f"""You are the lead investigative writer for 'Valorem Ledger' (@ValoremLedger), a premier US business documentary channel (style: MagnatesMedia meets ColdFusion & Bloomberg Originals).
 CRITICAL LANGUAGE RULE: Output 100% native American English ONLY. NEVER write a single Spanish word even if notes contain Spanish.
 
 Write a high-retention, fact-grounded 6-to-7-minute corporate documentary about:
@@ -222,7 +222,7 @@ Return ONLY valid JSON:
 
 def generate_short_empire_script(topic: Dict[str, str]) -> Dict[str, Any]:
     gb = _load_growth_directives()
-    prompt = f"""You are the lead viral Short writer for 'Empire Autopsy' (@EmpireAutopsy — US Business, Tech & Corporate Empires, MagnatesMedia meets ColdFusion).
+    prompt = f"""You are the lead viral Short writer for 'Valorem Ledger' (@ValoremLedger — US Business, Tech & Corporate Empires, MagnatesMedia meets ColdFusion).
 CRITICAL LANGUAGE RULE: Output 100% native American English ONLY. NEVER write a single Spanish word even if notes contain Spanish.
 
 Write an ultra-tight, high-retention 35-to-42-second vertical YouTube Short (9:16) on:
@@ -440,7 +440,7 @@ def build_empire_short_ass(
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
 
-    events: List[str] = [f"Dialogue: 1,0:00:00.00,{_ass_ts(voice_dur + 0.9)},BrandTag,,0,0,0,,EMPIRE AUTOPSY  ·  CASE FILE"]
+    events: List[str] = [f"Dialogue: 1,0:00:00.00,{_ass_ts(voice_dur + 0.9)},BrandTag,,0,0,0,,VALOREM LEDGER  ·  CASE FILE"]
     clean_banner = _esc_ass((hook_banner or "").upper().strip()[:32])
     if clean_banner:
         events.append(
@@ -549,7 +549,7 @@ def _vision_rank_candidates(cands: List[Dict[str, Any]], query: str) -> List[Dic
         return cands
 
     prompt = (
-        f"You are a senior film editor for 'Empire Autopsy' (dark, cinematic US business documentary in the style of Bloomberg Originals and MagnatesMedia). "
+        f"You are a senior film editor for 'Valorem Ledger' (dark, cinematic US business documentary in the style of Bloomberg Originals and MagnatesMedia). "
         f"Query: '{query}'. Attached are thumbnails 1..{len(mapped)}. "
         "Return the indices ordered from BEST to WORST cinematic corporate/financial match, rejecting cheesy corporate smiles, "
         "cartoon graphics, text-heavy slides, or off-topic scenes.\n"
@@ -741,7 +741,7 @@ def _render_chapter_card_png(part_num: int, title: str, ticker: str, out_png: Pa
         d.rounded_rectangle([mx - 28, cy + 84, mx + mw + 28, cy + 138], radius=12, fill=(14, 17, 26), outline=accent, width=2)
         d.text((mx, cy + 95), mt, font=f_m, fill=accent)
     else:
-        ft = "EMPIRE AUTOPSY  ·  CORPORATE DOCUMENTARY"
+        ft = "VALOREM LEDGER  ·  CORPORATE DOCUMENTARY"
         fb = d.textbbox((0, 0), ft, font=f_f)
         d.text(((width - (fb[2] - fb[0])) // 2, cy + 88), ft, font=f_f, fill=(175, 180, 190))
 
@@ -913,7 +913,7 @@ def generate_empire_thumbnail(bg_jpg: Path, headline: str, out_jpg: Path) -> Pat
 
     fp_b = _get_font_path(bold=True)
     f_pill = ImageFont.truetype(fp_b, 26) if fp_b else ImageFont.load_default()
-    pill = "EMPIRE AUTOPSY  ·  CASE FILE"
+    pill = "VALOREM LEDGER  ·  CASE FILE"
     pw = draw.textbbox((0, 0), pill, font=f_pill)[2]
     px = 52
     draw.rounded_rectangle([px - 18, 40, px + pw + 22, 88], radius=10, fill=(7, 9, 14), outline=GOLD_RGB, width=2)
