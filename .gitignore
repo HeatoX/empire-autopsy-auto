@@ -1,0 +1,10 @@
+output/
+brain/youtube_token.json
+__pycache__/
+*.py[cod]
+*.mp4
+*.m4a
+*.mp3
+*.srt
+*.ass
+.env
