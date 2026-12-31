@@ -1,4 +1,4 @@
-"""Valorem Ledger (@ValoremLedger) — Autonomous $0 Business & Tech Empires Runner."""
+"""Valorem Ledger (@ValoremLedger) — Autonomous $0 Business & Tech Empires Runner (5000% v2)."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import re
 import time
 import urllib.parse
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
@@ -81,12 +81,15 @@ def _save_state(state: Dict[str, Any]) -> None:
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def _pick_topic(state: Dict[str, Any], forced: str = "") -> Dict[str, str]:
+def _pick_topic(state: Dict[str, Any], forced: str = "") -> Dict[str, Any]:
+    """Always prioritizes lowest available launch_tier (1 -> 2 -> 3) so the first 10 uploads are household icons."""
     if forced:
-        return {"pillar": "corporate_collapses", "company": forced[:40], "title": forced, "hook": "High-stakes corporate history."}
+        return {"pillar": "corporate_collapses", "launch_tier": 1, "company": forced[:40], "title": forced, "hook": "High-stakes corporate history."}
     used = {u.lower().strip() for u in state.get("used_titles", [])}
-    fresh = [t for t in EMPIRE_TOPICS if t["title"].lower().strip() not in used]
+    fresh = [t for t in EMPIRE_TOPICS if str(t["title"]).lower().strip() not in used]
     if fresh:
+        min_tier = min(int(t.get("launch_tier", 3)) for t in fresh)
+        tier_pool = [t for t in fresh if int(t.get("launch_tier", 3)) == min_tier]
         try:
             gb_p = ROOT / "brain" / "growth_brain.json"
             if gb_p.is_file():
@@ -95,7 +98,7 @@ def _pick_topic(state: Dict[str, Any], forced: str = "") -> Dict[str, str]:
                 bad = {w.lower() for s in (rec.get("angles_to_avoid") or []) for w in re.findall(r"[a-zA-Z]{4,}", str(s))}
                 if win or bad:
                     scored = []
-                    for item in fresh:
+                    for item in tier_pool:
                         tw = {w.lower() for w in re.findall(r"[a-zA-Z]{4,}", f"{item['title']} {item['pillar']} {item['hook']}")}
                         scored.append((max(0.2, 1.0 + 2.2 * len(tw & win) - 0.8 * len(tw & bad)), item))
                     scored.sort(key=lambda x: x[0], reverse=True)
@@ -103,7 +106,7 @@ def _pick_topic(state: Dict[str, Any], forced: str = "") -> Dict[str, str]:
                     return random.choices([x[1] for x in top], weights=[x[0] for x in top], k=1)[0]
         except Exception:
             pass
-        return random.choice(fresh)
+        return random.choice(tier_pool)
     try:
         gen = _call_gemini_json(
             f"Generate 1 brand-new high-CTR English corporate collapse, tech monopoly, luxury scarcity, or Wall Street history topic NOT in {list(used)[-20:]}. "
@@ -112,6 +115,7 @@ def _pick_topic(state: Dict[str, Any], forced: str = "") -> Dict[str, str]:
         )
         if gen.get("title"):
             gen.setdefault("company", gen["title"][:35])
+            gen.setdefault("launch_tier", 3)
             return gen
     except Exception:
         pass
@@ -128,6 +132,29 @@ def _compute_publish_at_iso(mode: str) -> Optional[str]:
     return target.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _post_engagement_comment(yt: Any, video_id: str, question: str) -> None:
+    """Post 1 sharp debate comment + Binance link to spark algorithmic comment velocity."""
+    q = (question or "Which empire should we dissect next — and who was really to blame?").strip()[:160]
+    body_txt = (
+        f"💬 {q}\n\n"
+        f"📈 Start investing & tracking global markets on Binance: {BINANCE_REF_URL}\n"
+        f"(Affiliate link — educational business history only, not financial advice.)"
+    )
+    try:
+        yt.commentThreads().insert(
+            part="snippet",
+            body={
+                "snippet": {
+                    "videoId": video_id,
+                    "topLevelComment": {"snippet": {"textOriginal": body_txt}},
+                }
+            },
+        ).execute()
+        logger.info("Posted engagement debate comment on video %s.", video_id)
+    except Exception as exc:
+        logger.warning("Engagement comment skipped (non-fatal): %s", str(exc)[:110])
+
+
 def _upload_to_youtube(
     video_path: Path,
     title: str,
@@ -136,6 +163,7 @@ def _upload_to_youtube(
     thumbnail_path: Optional[Path] = None,
     privacy: str = "public",
     publish_at_iso: Optional[str] = None,
+    pinned_question: str = "",
 ) -> str:
     if not TOKEN_FILE.is_file() or TOKEN_FILE.stat().st_size < 20:
         logger.info("No OAuth token found; skipping upload.")
@@ -190,6 +218,9 @@ def _upload_to_youtube(
             logger.info("Thumbnail applied.")
         except Exception as exc:
             logger.warning("Thumbnail skipped: %s", exc)
+    # Only post comment if video is immediately public (scheduled private videos reject comments until live)
+    if privacy == "public" and not publish_at_iso:
+        _post_engagement_comment(yt, vid, pinned_question)
     return url
 
 
@@ -218,7 +249,7 @@ def _notify_telegram(title: str, url: str, mode: str, dur_min: float, publish_at
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Valorem Ledger — $0 Autonomous Business & Tech Empires Studio")
+    parser = argparse.ArgumentParser(description="Valorem Ledger — $0 Autonomous Business & Tech Empires Studio (5000% v2)")
     parser.add_argument("--mode", choices=["long", "short"], default="short")
     parser.add_argument("--title", type=str, default="")
     parser.add_argument("--upload-youtube", action="store_true")
@@ -245,29 +276,39 @@ def main() -> None:
     try:
         if args.mode == "long":
             pkg = generate_long_empire_script(topic)
-            narration = "\n\n".join(c["narration"] for c in pkg["chapters"])
-            voice_mp3 = synthesize_empire_voice(narration, out_dir / "voice.mp3", is_short=False)
-            audio_m4a, total_dur, v_dur = mix_empire_audio(voice_mp3, out_dir / "master.m4a", is_short=False)
-            srt_file = build_synced_srt(narration, v_dur, out_dir / "subs.srt", words_per_line=7)
-            ch_queries: List[str] = []
+            ch_texts = [str(c.get("narration") or "") for c in pkg["chapters"]]
+            narration = "\n\n".join(ch_texts)
+            voice_mp3, word_timings, ch_starts = synthesize_empire_voice(ch_texts, out_dir / "voice.mp3", is_short=False)
+            impact_times = [s + 0.34 for s in ch_starts[1:5]]
+            audio_m4a, total_dur, v_dur = mix_empire_audio(voice_mp3, out_dir / "master.m4a", is_short=False, impact_times=impact_times)
+            srt_file = build_synced_srt(narration, v_dur, out_dir / "subs.srt", words_per_line=7, word_timings=word_timings, audio_delay_sec=0.34)
+
+            ch_queries: List[str] = [str(q).strip() for q in (pkg.get("hook_queries") or []) if str(q).strip()]
             for ch in pkg["chapters"]:
                 if isinstance(ch.get("video_queries"), list):
                     ch_queries.extend(str(q).strip() for q in ch["video_queries"] if str(q).strip())
             ch_queries.extend(pkg.get("video_queries") or [])
-            clips = fetch_empire_cinema_clips(ch_queries, topic.get("pillar", "corporate_collapses"), out_dir / "clips", 1920, 1080, count=34)
-            video_mp4, thumb_bg = render_empire_video(
-                clips, audio_m4a, total_dur, out_dir / "empire_doc.mp4", srt_file, 1920, 1080, chapters=pkg["chapters"],
+            clips = fetch_empire_cinema_clips(ch_queries, str(topic.get("pillar", "corporate_collapses")), out_dir / "clips", 1920, 1080, count=34)
+            video_mp4, thumb_bg, ch_timestamps = render_empire_video(
+                clips, audio_m4a, total_dur, out_dir / "empire_doc.mp4", srt_file,
+                1920, 1080, chapters=pkg["chapters"], chart_data=pkg.get("chart_data"), dossier_card=pkg.get("dossier_card"),
             )
-            thumb_jpg = generate_empire_thumbnail(thumb_bg, pkg.get("thumbnail_headline") or "EMPIRE FALL", out_dir / "thumb.jpg")
+            thumb_jpg = generate_empire_thumbnail(
+                thumb_bg, pkg.get("thumbnail_headline") or "EMPIRE FALL", out_dir / "thumb.jpg", chart_data=pkg.get("chart_data"),
+            )
 
             ch_lines = []
-            ch_step = max(45, int(v_dur // max(1, len(pkg["chapters"]))))
-            for ci, ch in enumerate(pkg["chapters"]):
-                mm, ss = divmod(ci * ch_step, 60)
-                ch_lines.append(f"{mm:02d}:{ss:02d} {ch.get('chapter_title', f'Part {ci+1}')}")
+            for sec, ch_t in (ch_timestamps or []):
+                mm, ss = divmod(max(0, int(sec)), 60)
+                ch_lines.append(f"{mm:02d}:{ss:02d} {ch_t}")
+            if not ch_lines:
+                ch_step = max(45, int(v_dur // max(1, len(pkg["chapters"]))))
+                for ci, ch in enumerate(pkg["chapters"]):
+                    mm, ss = divmod(ci * ch_step, 60)
+                    ch_lines.append(f"{mm:02d}:{ss:02d} {ch.get('chapter_title', f'Part {ci+1}')}")
 
-            yt_title = pkg.get("youtube_title") or topic["title"]
-            aff_block = build_affiliate_block(topic.get("company") or yt_title, compact=False)
+            yt_title = pkg.get("youtube_title") or str(topic["title"])
+            aff_block = build_affiliate_block(str(topic.get("company") or yt_title), compact=False)
             yt_desc = (
                 f"🏛️ {pkg.get('description_intro', topic['hook'])}\n\n"
                 f"{aff_block}\n\n"
@@ -276,7 +317,10 @@ def main() -> None:
                 f"#BusinessDocumentary #CorporateCollapse #WallStreet #TechHistory #ValoremLedger{ai_ht}"
             )
             tags = list(dict.fromkeys((pkg.get("tags") or []) + ["business documentary", "corporate collapse", "wall street history", "tech monopolies", "valorem ledger"]))
-            yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, thumb_jpg, privacy=args.privacy, publish_at_iso=publish_at_iso) if args.upload_youtube else ""
+            yt_url = _upload_to_youtube(
+                video_mp4, yt_title, yt_desc, tags, thumb_jpg,
+                privacy=args.privacy, publish_at_iso=publish_at_iso, pinned_question=str(pkg.get("pinned_comment_question") or ""),
+            ) if args.upload_youtube else ""
             if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
                 raise RuntimeError("Failed uploading Long Business Documentary.")
             _notify_telegram(yt_title, yt_url, "long", total_dur / 60.0, publish_at_iso=publish_at_iso)
@@ -286,19 +330,25 @@ def main() -> None:
             hook_banner = pkg.get("hook_banner") or "CORPORATE AUTOPSY"
             money_stat = pkg.get("money_stat") or ""
             case_phases = pkg.get("case_phases") or []
-            voice_mp3 = synthesize_empire_voice(narration, out_dir / "voice_s.mp3", is_short=True)
-            audio_m4a, total_dur, v_dur = mix_empire_audio(voice_mp3, out_dir / "master_s.m4a", is_short=True)
+            voice_mp3, word_timings, _ch_starts = synthesize_empire_voice(narration, out_dir / "voice_s.mp3", is_short=True)
+            v_est = float(word_timings[-1]["end"]) if word_timings else 36.0
+            audio_m4a, total_dur, v_dur = mix_empire_audio(voice_mp3, out_dir / "master_s.m4a", is_short=True, impact_times=[v_est * 0.44])
             ass_file = build_empire_short_ass(
                 narration, v_dur, out_dir / "subs_s.ass",
                 hook_banner=hook_banner, money_stat=money_stat, case_phases=case_phases,
+                word_timings=word_timings, audio_delay_sec=0.06,
             )
-            clips = fetch_empire_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "corporate_collapses"), out_dir / "clips_s", 1080, 1920, count=16)
-            video_mp4, _ = render_empire_video(clips, audio_m4a, total_dur, out_dir / "empire_short.mp4", ass_file, 1080, 1920)
+            s_queries = list(pkg.get("hook_queries") or []) + list(pkg.get("video_queries") or [])
+            clips = fetch_empire_cinema_clips(s_queries, str(topic.get("pillar", "corporate_collapses")), out_dir / "clips_s", 1080, 1920, count=16)
+            video_mp4, _thumb_bg, _ch_ts = render_empire_video(
+                clips, audio_m4a, total_dur, out_dir / "empire_short.mp4", ass_file,
+                1080, 1920, chart_data=pkg.get("chart_data"),
+            )
 
-            yt_title = pkg.get("youtube_title") or f"{topic['title'][:56]} #Business #Shorts"
+            yt_title = pkg.get("youtube_title") or f"{str(topic['title'])[:56]} #Business #Shorts"
             if "#shorts" not in yt_title.lower():
                 yt_title = f"{yt_title[:86]} #Shorts"
-            aff_block = build_affiliate_block(topic.get("company") or yt_title, compact=True)
+            aff_block = build_affiliate_block(str(topic.get("company") or yt_title), compact=True)
             yt_desc = (
                 f"🏛️ {pkg.get('description_intro', topic['hook'])}\n\n"
                 f"{aff_block}\n\n"
@@ -306,7 +356,10 @@ def main() -> None:
                 f"#BusinessDocumentary #WallStreet #CorporateCollapse #ValoremLedger #Shorts{ai_ht}"
             )
             tags = list(dict.fromkeys((pkg.get("tags") or []) + ["business", "corporate collapse", "wall street", "tech empires", "valorem ledger", "shorts"]))
-            yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, None, privacy=args.privacy, publish_at_iso=publish_at_iso) if args.upload_youtube else ""
+            yt_url = _upload_to_youtube(
+                video_mp4, yt_title, yt_desc, tags, None,
+                privacy=args.privacy, publish_at_iso=publish_at_iso, pinned_question=str(pkg.get("pinned_comment_question") or ""),
+            ) if args.upload_youtube else ""
             if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
                 raise RuntimeError("Failed uploading Business Short.")
             _notify_telegram(yt_title, yt_url, "short", total_dur / 60.0, publish_at_iso=publish_at_iso)
@@ -314,9 +367,9 @@ def main() -> None:
         state.setdefault("used_titles", []).append(topic["title"])
         state["total_published"] = int(state.get("total_published", 0)) + 1
         _save_state(state)
-        logger.info("Valorem Ledger %s complete in %.1fs", args.mode, time.time() - t0)
+        logger.info("Valorem Ledger %s complete in %.1fs (tier=%s)", args.mode, time.time() - t0, topic.get("launch_tier"))
     except Exception as exc:
-        _notify_telegram(topic.get("title", ""), "", args.mode, 0.0, error_msg=str(exc))
+        _notify_telegram(str(topic.get("title", "")), "", args.mode, 0.0, error_msg=str(exc))
         raise
 
 
