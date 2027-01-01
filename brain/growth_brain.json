@@ -1,0 +1,72 @@
+{
+  "updated_at": "2027-01-01T12:30:43",
+  "channel": "VALOREM LEDGER",
+  "subscribers": 0,
+  "delta_subs": 0,
+  "total_views": 7,
+  "delta_views": 0,
+  "video_count": 1,
+  "top_videos": [
+    {
+      "id": "zty6FG3aGJw",
+      "title": "How Boeing Destroyed Its Own Empire #Business #Shorts",
+      "views": 7,
+      "likes": 1,
+      "score": 19
+    },
+    {
+      "id": "xFK_BCy-3Ms",
+      "title": "How Costco's $1.50 Hot Dog Generates Billions",
+      "views": 0,
+      "likes": 0,
+      "score": 0
+    },
+    {
+      "id": "JspQgihqJZw",
+      "title": "How Nokia Lost $250 Billion in 5 Years #Business #Shorts",
+      "views": 0,
+      "likes": 0,
+      "score": 0
+    }
+  ],
+  "analytics_v2": {
+    "available": true,
+    "countries": [],
+    "traffic_sources": [],
+    "avg_retention_pct": 0.0,
+    "watch_hours_28d": 0.0,
+    "subs_gained_28d": 0,
+    "views_28d": 0
+  },
+  "ai_recommendations": {
+    "winning_title_formulas": [
+      "How [Company] Lost $[Amount] in [Timeframe]",
+      "The Dark Truth Behind [Company]'s Monopoly",
+      "How [Company] Destroyed Its Own Empire"
+    ],
+    "thumbnail_guidelines": [
+      "Use high-contrast split images showing peak success vs sudden crash",
+      "Include minimal, bold 3-word text max that creates instant curiosity",
+      "Feature recognizable corporate logos with red warning accents or arrows"
+    ],
+    "recommended_hashtags": [
+      "#BusinessDocumentary",
+      "#CorporateCollapse",
+      "#WallStreet",
+      "#TechHistory",
+      "#ValoremLedger"
+    ],
+    "topics_to_double_down": [
+      "Big Tech Monopolies and Antitrust Battles",
+      "Classic Wall Street Frauds and Market Crashes",
+      "Aviation and Industrial Corporate Negligence"
+    ],
+    "angles_to_avoid": [
+      "Generic biographical overviews without a high-stakes conflict",
+      "Purely positive success stories lacking dramatic tension or downfall"
+    ],
+    "daily_action_summary": "Lanza un corto sobre un colapso corporativo y optimiza los ganchos de retención en los primeros 3 segundos.",
+    "estimated_monetization_date": "Dic 2028 – Feb 2029",
+    "estimated_monthly_usd": "$1,920 – $3,600 USD/mes"
+  }
+}
