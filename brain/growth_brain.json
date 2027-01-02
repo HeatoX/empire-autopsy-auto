@@ -1,32 +1,32 @@
 {
-  "updated_at": "2027-01-01T12:30:43",
+  "updated_at": "2027-01-02T12:30:31",
   "channel": "VALOREM LEDGER",
   "subscribers": 0,
   "delta_subs": 0,
-  "total_views": 7,
-  "delta_views": 0,
-  "video_count": 1,
+  "total_views": 21,
+  "delta_views": 14,
+  "video_count": 3,
   "top_videos": [
     {
       "id": "zty6FG3aGJw",
       "title": "How Boeing Destroyed Its Own Empire #Business #Shorts",
-      "views": 7,
+      "views": 8,
       "likes": 1,
-      "score": 19
-    },
-    {
-      "id": "xFK_BCy-3Ms",
-      "title": "How Costco's $1.50 Hot Dog Generates Billions",
-      "views": 0,
-      "likes": 0,
-      "score": 0
+      "score": 20
     },
     {
       "id": "JspQgihqJZw",
       "title": "How Nokia Lost $250 Billion in 5 Years #Business #Shorts",
-      "views": 0,
+      "views": 13,
       "likes": 0,
-      "score": 0
+      "score": 13
+    },
+    {
+      "id": "xFK_BCy-3Ms",
+      "title": "How Costco's $1.50 Hot Dog Generates Billions",
+      "views": 1,
+      "likes": 0,
+      "score": 1
     }
   ],
   "analytics_v2": {
@@ -40,14 +40,14 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "How [Company] Lost $[Amount] in [Timeframe]",
-      "The Dark Truth Behind [Company]'s Monopoly",
-      "How [Company] Destroyed Its Own Empire"
+      "How [Company] Lost $[Amount] in [Time] (#Business)",
+      "The Dark Truth Behind [Company]'s Collapse",
+      "Why [Company] Is Heading For Bankruptcy"
     ],
     "thumbnail_guidelines": [
-      "Use high-contrast split images showing peak success vs sudden crash",
-      "Include minimal, bold 3-word text max that creates instant curiosity",
-      "Feature recognizable corporate logos with red warning accents or arrows"
+      "Utiliza un contraste de colores dramático (rojo y negro) enfocado en finanzas",
+      "Incluye un elemento visual impactante como un gráfico en caída o el logo roto",
+      "Mantén el texto ultra corto, máximo 3 palabras con tipografía bold"
     ],
     "recommended_hashtags": [
       "#BusinessDocumentary",
@@ -57,15 +57,15 @@
       "#ValoremLedger"
     ],
     "topics_to_double_down": [
-      "Big Tech Monopolies and Antitrust Battles",
-      "Classic Wall Street Frauds and Market Crashes",
-      "Aviation and Industrial Corporate Negligence"
+      "Tech Monopolies and antitrust lawsuits",
+      "Wall Street historic financial scandals",
+      "Corporate downfalls of household brand names"
     ],
     "angles_to_avoid": [
-      "Generic biographical overviews without a high-stakes conflict",
-      "Purely positive success stories lacking dramatic tension or downfall"
+      "Foco excesivo en biografías personales en lugar de finanzas",
+      "Uso de formato Short sin un gancho financiero claro en los primeros 2 segundos"
     ],
-    "daily_action_summary": "Lanza un corto sobre un colapso corporativo y optimiza los ganchos de retención en los primeros 3 segundos.",
+    "daily_action_summary": "Publica un nuevo video largo analizando una quiebra corporativa y optimiza los títulos con datos financieros.",
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$1,920 – $3,600 USD/mes"
   }
